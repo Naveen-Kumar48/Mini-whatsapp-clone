@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compose Chat · Mini Whatsapp</title>
+    <link rel="stylesheet" href="/new.css">
+</head>
+<body class="form-app theme-dark">
+    <section class="form-panel">
+        <header class="form-panel__header">
+            <p class="eyebrow">Mini Whatsapp</p>
+            <h1>Compose a new chat</h1>
+            <p class="subhead">Say hello, follow up on a task, or drop a quick reminder. Everything starts with a short message.</p>
+            <button class="btn theme-toggle" type="button" id="themeToggle">Toggle Theme</button>
+        </header>
+
+        <form class="chat-form" action="/chats" method="POST">
+            <div class="field">
+                <label for="from">Sender</label>
+                <input id="from" type="text" placeholder="Who are you?" name="from" required>
+            </div>
+
+            <div class="field">
+                <label for="to">Recipient</label>
+                <input id="to" type="text" placeholder="Who should receive this?" name="to" required>
+            </div>
+
+            <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." rows="6" required></textarea>
+                <small class="helper">Keep it personal, concise, and friendly.</small>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn--ghost" href="/chats">Cancel</a>
+                <button class="btn btn--primary" type="submit">Create Chat</button>
+            </div>
+        </form>
+    </section>
+    <script>
+        const body = document.body;
+        const toggle = document.getElementById('themeToggle');
+        const storedTheme = localStorage.getItem('theme');
+        if (storedTheme) {
+            body.classList.remove('theme-dark', 'theme-light');
+            body.classList.add(storedTheme);
+        }
+        const updateLabel = () => toggle.textContent = body.classList.contains('theme-light') ? 'Switch to Dark' : 'Switch to Light';
+        updateLabel();
+        toggle.addEventListener('click', () => {
+            body.classList.toggle('theme-light');
+            body.classList.toggle('theme-dark');
+            const theme = body.classList.contains('theme-light') ? 'theme-light' : 'theme-dark';
+            localStorage.setItem('theme', theme);
+            updateLabel();
+        });
+    </script>
+</body>
+</html>

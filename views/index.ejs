@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Whatsapp · Chats</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="app theme-dark">
+    <header class="hero">
+        <div class="hero__text">
+            <p class="eyebrow">Mini Whatsapp</p>
+            <h1>All Chats</h1>
+            <p class="subhead">
+                Keep conversations on track, edit misfires, and clear out the clutter from one clean inbox.
+            </p>
+        </div>
+        <div class="hero__actions">
+            <button class="btn theme-toggle" type="button" id="themeToggle">Toggle Theme</button>
+            <a class="btn btn--primary" href="/chats/new">+ New Chat</a>
+        </div>
+    </header>
+
+    <main class="chat-feed">
+        <% if (chats.length === 0) { %>
+            <section class="empty-state">
+                <p>No chats yet. Start a conversation to see it appear here.</p>
+                <a class="btn btn--outline" href="/chats/new">Create the first chat</a>
+            </section>
+        <% } else { %>
+            <% chats.forEach(chat => { %>
+                <article class="chat-card">
+                    <div class="chat-card__meta">
+                        <span class="chip chip--sender">From <%= chat.from %></span>
+                        <span class="chip chip--receiver">To <%= chat.to %></span>
+                    </div>
+                    <p class="chat-card__message"><%= chat.message %></p>
+
+                    <div class="chat-card__footer">
+                        <div class="timestamp">
+                            <span><%= chat.created_at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) %></span>
+                            <span><%= chat.created_at.toDateString() %></span>
+                        </div>
+                        <div class="chat-card__actions">
+                            <form method="GET" action="/chats/<%= chat._id %>/edit">
+                                <button class="btn btn--ghost" type="submit">Edit</button>
+                            </form>
+                            <form method="POST" action="/chats/<%= chat._id %>/?_method=DELETE">
+                                <button class="btn btn--danger" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            <% }) %>
+        <% } %>
+    </main>
+
+    <script>
+        const body = document.body;
+        const toggle = document.getElementById('themeToggle');
+        const storedTheme = localStorage.getItem('theme');
+        if (storedTheme) {
+            body.classList.remove('theme-dark', 'theme-light');
+            body.classList.add(storedTheme);
+        }
+        const updateLabel = () => toggle.textContent = body.classList.contains('theme-light') ? 'Switch to Dark' : 'Switch to Light';
+        updateLabel();
+        toggle.addEventListener('click', () => {
+            body.classList.toggle('theme-light');
+            body.classList.toggle('theme-dark');
+            const theme = body.classList.contains('theme-light') ? 'theme-light' : 'theme-dark';
+            localStorage.setItem('theme', theme);
+            updateLabel();
+        });
+    </script>
+</body>
+
+</html>
